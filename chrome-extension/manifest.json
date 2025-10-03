@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenShare TabCapture (localhost:3000, no chooser)",
+  "version": "1.0.1",
+  "description": "Capture only the current localhost:3000 tab (no chooser).",
+  "action": {
+    "default_title": "ScreenShare TabCapture"
+  },
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:3000/*",
+        "https://localhost:3000/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
